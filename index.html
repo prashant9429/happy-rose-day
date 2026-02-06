@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Flip Book</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#ff5a5a,#b30000);
+overflow:hidden;
+cursor:none;
+}
+
+/* ================= MUSIC BUTTON ================= */
+.music-btn{
+position:fixed;
+top:15px;
+right:15px;
+background:red;
+color:white;
+padding:8px 14px;
+border-radius:20px;
+cursor:pointer;
+z-index:1000;
+}
+
+/* ================= FLOATING HEARTS ================= */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);}
+100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* ================= BOOK ================= */
+.book{
+width:330px;
+height:470px;
+position:relative;
+perspective:1600px;
+}
+
+.page{
+width:100%;
+height:100%;
+position:absolute;
+background:linear-gradient(135deg,#ff1a1a,#800000);
+border-radius:12px;
+box-shadow:0 0 25px rgba(255,0,0,0.8);
+transform-origin:left;
+transform-style:preserve-3d;
+transition:1s;
+}
+
+.page.flipped{
+transform:rotateY(-180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+backface-visibility:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:25px;
+text-align:center;
+color:white;
+}
+
+.back{
+transform:rotateY(180deg);
+}
+
+h1{
+margin-bottom:15px;
+font-size:28px;
+text-shadow:0 0 10px pink;
+}
+
+p{font-size:18px;}
+
+.rose{
+font-size:90px;
+margin-bottom:15px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.1);}
+}
+
+/* ================= BUTTONS ================= */
+.controls{
+position:absolute;
+bottom:-70px;
+width:100%;
+display:flex;
+justify-content:space-between;
+}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:25px;
+background:red;
+color:white;
+cursor:pointer;
+box-shadow:0 0 10px pink;
+}
+
+/* ================= HEART TRAIL ================= */
+.trail{
+position:absolute;
+font-size:18px;
+pointer-events:none;
+animation:fade 1s linear forwards;
+}
+
+@keyframes fade{
+to{
+transform:translateY(-20px) scale(0);
+opacity:0;
+}
+}
+
+/* ================= SPARKLES ================= */
+.spark{
+position:absolute;
+width:7px;
+height:7px;
+border-radius:50%;
+pointer-events:none;
+animation:spark 900ms linear forwards;
+}
+
+@keyframes spark{
+to{
+transform:translate(var(--x),var(--y)) scale(0);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgm" loop autoplay muted>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵 Music</div>
+
+<script>
+let music=document.getElementById("bgm");
+
+// Try autoplay on load
+window.addEventListener("load",()=>{
+  music.play().then(()=>{
+    music.muted=false;
+  }).catch(()=>{
+    console.log("Autoplay blocked");
+  });
+});
+
+// Play on first click (fallback)
+document.addEventListener("click",()=>{
+  if(music.paused){
+    music.muted=false;
+    music.play();
+  }
+});
+
+function toggleMusic(){
+  if(music.paused){
+    music.muted=false;
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+
+</script>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+</script>
+
+<div class="book">
+
+<!-- PAGES -->
+
+
+<div class="page"><div class="front"><div class="rose">❤️</div><h1>Happy Rose Day My Wifey Tunu 🌹</h1><p>The most beautiful rose belongs to the woman of my life</p></div><div class="back"></div></div>
+
+<div class="page"><div class="front"><div class="rose">🌹</div><h1>My Forever Woman</h1>
+<p>Tunu, you are not just my love, you are my future wife and my world</p>
+</div><div class="back"></div></div>
+
+<div class="page"><div class="front"><div class="rose">💖</div><h1>Queen Tunu</h1>
+<p>Every heartbeat whispers your name, my wifey Tunu</p>
+</div><div class="back"></div></div>
+
+<div class="page"><div class="front"><div class="rose">🥰</div><h1>My Promise to You</h1>
+<p>Tunu, I will love you today, tomorrow, and as your husband forever</p>
+</div><div class="back"></div></div>
+
+<div class="page"><div class="front"><div class="rose">🥰</div><h1>Only You Tunu</h1>
+<p>Happy Rose Day to my wife-in-my-heart ❤️</p>
+
+</div><div class="back"></div></div>
+
+
+<div class="controls">
+<button onclick="prev()">◀ Prev</button>
+<button onclick="next()">Next ▶</button>
+</div>
+
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let current=0;
+
+pages.forEach((p,i)=>p.style.zIndex=pages.length-i);
+
+function next(){
+if(current<pages.length){
+pages[current].classList.add("flipped");
+current++;
+}
+}
+
+function prev(){
+if(current>0){
+current--;
+pages[current].classList.remove("flipped");
+}
+}
+
+/* HEART CURSOR */
+document.addEventListener("mousemove",e=>{
+let h=document.createElement("div");
+h.className="trail";
+h.innerHTML="❤️";
+h.style.left=e.pageX+"px";
+h.style.top=e.pageY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+});
+
+/* RAINBOW COLORS */
+const colors=["red","orange","yellow","green","cyan","blue","violet","pink"];
+
+/* FIREWORKS + SPARKLES + VIBRATION */
+document.addEventListener("click",e=>{
+
+// Mobile vibration
+if(navigator.vibrate) navigator.vibrate(50);
+
+// Normal sparkles
+for(let i=0;i<25;i++){
+createSpark(e.pageX,e.pageY,120);
+}
+
+// Big firework
+for(let i=0;i<60;i++){
+createSpark(e.pageX,e.pageY,250);
+}
+
+});
+
+function createSpark(x,y,range){
+let s=document.createElement("div");
+s.className="spark";
+s.style.left=x+"px";
+s.style.top=y+"px";
+s.style.background=colors[Math.floor(Math.random()*colors.length)];
+s.style.setProperty("--x",(Math.random()*range-range/2)+"px");
+s.style.setProperty("--y",(Math.random()*range-range/2)+"px");
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),900);
+}
+</script>
+
+</body>
+</html>
